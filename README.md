@@ -2,8 +2,6 @@
 
 A small web app for musicians. Snap a photo or load a screenshot of a chord chart, read the chords off the image, transpose them up or down in real time, and save the song to the app's own storage so it is there next time.
 
-Designed and built with AI assistance (Claude) as an app design exercise.
-
 ## Features
 
 - Take a photo or choose a screenshot
