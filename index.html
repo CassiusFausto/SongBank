@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SongBank</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>SongBank</h1>
+  <nav>
+    <button id="tabLib" class="on">Library</button>
+    <button id="tabEdit">Song</button>
+  </nav>
+</header>
+
+<main>
+  <section id="library">
+    <ul id="list"></ul>
+    <p id="empty">No saved songs yet. Open the Song tab, add a photo or screenshot of a chord chart, and save it here.</p>
+  </section>
+
+  <section id="editor" hidden>
+    <input id="title" placeholder="Song title" maxlength="80">
+
+    <div class="row">
+      <button id="btnPhoto">Take photo</button>
+      <button id="btnPick">Choose image</button>
+      <input id="camIn" type="file" accept="image/*" capture="environment" hidden>
+      <input id="fileIn" type="file" accept="image/*" hidden>
+    </div>
+
+    <figure id="preview" hidden>
+      <img id="img" alt="Uploaded chord chart">
+      <button id="btnScan">Read chords from image</button>
+      <span id="status" role="status"></span>
+    </figure>
+
+    <div class="bar">
+      <button id="down" aria-label="Down one semitone">&minus;</button>
+      <div class="key"><strong id="key">–</strong><small id="shift">original</small></div>
+      <button id="up" aria-label="Up one semitone">+</button>
+      <button id="reset">Reset</button>
+      <label><input id="flats" type="checkbox"> Use flats</label>
+    </div>
+
+    <pre id="out" aria-live="polite"></pre>
+
+    <details>
+      <summary>Edit text (fix anything the scan got wrong)</summary>
+      <textarea id="src" spellcheck="false" placeholder="Paste or type lyrics with chords above the words, or inline like [G] words"></textarea>
+    </details>
+
+    <div class="row">
+      <button id="save" class="primary">Save to SongBank</button>
+      <button id="newSong">New song</button>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
